@@ -37,6 +37,7 @@ create policy "Public can read routes"
   to anon, authenticated
   using (true);
 
+grant usage on schema public to anon, authenticated;
 grant select on table public.categories, public.routes to anon, authenticated;
 
 insert into public.categories (slug, name, description, icon) values
