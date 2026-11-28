@@ -37,6 +37,8 @@ create policy "Public can read routes"
   to anon, authenticated
   using (true);
 
+grant select on table public.categories, public.routes to anon, authenticated;
+
 insert into public.categories (slug, name, description, icon) values
   ('volcanes', 'Volcanes', 'Sube alto. Mira el mundo desde otro lugar.', '△'),
   ('bosques', 'Bosques', 'Senderos verdes para bajar el ritmo.', '♧'),

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { RouteCard } from "@/components/route-card";
 import { SetupNotice } from "@/components/setup-notice";
 import { getCategories, getCategoryBySlug, getRoutesByCategory } from "@/lib/data";
+import { hasSupabaseConfig } from "@/lib/supabase";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export default async function CategoryPage({ params }: Props) {
   const [category, routes] = await Promise.all([getCategoryBySlug(slug), getRoutesByCategory(slug)]);
 
   if (!category || !routes) {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (!hasSupabaseConfig()) {
       return <main className="category-page page-wrap"><Link className="back-link" href="/">← Volver a raíz</Link><SetupNotice /></main>;
     }
     notFound();

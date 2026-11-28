@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SetupNotice } from "@/components/setup-notice";
 import { getRouteBySlug } from "@/lib/data";
+import { hasSupabaseConfig } from "@/lib/supabase";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,7 +18,7 @@ export default async function RoutePage({ params }: Props) {
   const route = await getRouteBySlug(slug);
 
   if (!route) {
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    if (!hasSupabaseConfig()) {
       return <main className="detail-page page-wrap"><Link className="back-link" href="/">← Volver a raíz</Link><SetupNotice /></main>;
     }
     notFound();
