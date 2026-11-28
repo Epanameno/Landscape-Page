@@ -33,7 +33,9 @@ Landing page responsive para explorar rutas de senderismo, volcanes, bosques, ca
 
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_clave_publicable
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_clave_anon
+   # Alternativamente, usa el nombre de variable para la nueva clave publishable:
+   # NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=tu_clave_publishable
    ```
 
    Puedes utilizar la clave `anon` heredada o la nueva clave `publishable`. Nunca uses ni publiques la `service_role` o una clave secreta en el navegador.
@@ -51,7 +53,7 @@ Landing page responsive para explorar rutas de senderismo, volcanes, bosques, ca
 | Variable | Descripción |
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública anon/publishable del proyecto |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` o `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave pública anon heredada o publishable del proyecto |
 
 Si estas variables no están definidas, la página muestra una indicación clara para conectar Supabase; no incluye datos de muestra falsos en las consultas.
 
@@ -59,7 +61,7 @@ Si estas variables no están definidas, la página muestra una indicación clara
 
 1. Publica el repositorio en GitHub.
 2. Importa el repositorio desde [Vercel](https://vercel.com/new) y conserva los comandos predeterminados de Next.js.
-3. Agrega `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` en **Project Settings → Environment Variables** de Vercel.
+3. Agrega `NEXT_PUBLIC_SUPABASE_URL` y una de las variables de clave pública (`NEXT_PUBLIC_SUPABASE_ANON_KEY` o `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) en **Project Settings → Environment Variables** de Vercel.
 4. Despliega y prueba el inicio, una ruta (por ejemplo `/lugares/volcan-santa-ana`) y una categoría (por ejemplo `/categorias/volcanes`).
 
 El proyecto está listo para desplegar, pero la URL de producción y el repositorio público deben generarse desde las cuentas del estudiante.
